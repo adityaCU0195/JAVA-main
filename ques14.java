@@ -1,22 +1,29 @@
 import java.util.Scanner;
 
-public class ques14 {
+class ques14 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+        int[][][] arr = new int[2][2][2];
 
-        System.out.print("Enter first number: ");
-        int a = sc.nextInt();
+        System.out.println("Enter 8 elements:");
+        for (int i = 0; i < 2; i++) {
+            for (int j = 0; j < 2; j++) {
+                for (int k = 0; k < 2; k++) {
+                    arr[i][j][k] = sc.nextInt();
+                }
+            }
+        }
 
-        System.out.print("Enter second number: ");
-        int b = sc.nextInt();
-
-        System.out.println("Before swapping: a = " + a + ", b = " + b);
-
-        a = a ^ b;
-        b = a ^ b;
-        a = a ^ b;
-
-        System.out.println("After swapping: a = " + a + ", b = " + b);
+        System.out.println("3-D array:");
+        for (int i = 0; i < 2; i++) {
+            System.out.println("Layer " + (i + 1) + ":");
+            for (int j = 0; j < 2; j++) {
+                for (int k = 0; k < 2; k++) {
+                    System.out.print(arr[i][j][k] + "\t");
+                }
+                System.out.println();
+            }
+        }
 
         sc.close();
     }

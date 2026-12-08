@@ -1,25 +1,31 @@
 import java.util.Scanner;
 
-public class ques23 {
+class ques23 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+        int[] arr = new int[5];
 
-        System.out.print("Enter a number: ");
-        int num = sc.nextInt();
-
-        int original = num;
-        int reverse = 0;
-
-        while (num != 0) {
-            int digit = num % 10;
-            reverse = reverse * 10 + digit;
-            num /= 10;
+        System.out.println("Enter 5 elements:");
+        for (int i = 0; i < 5; i++) {
+            arr[i] = sc.nextInt();
         }
 
-        if (original == reverse) {
-            System.out.println("The number is a palindrome.");
+        int largest = Integer.MIN_VALUE;
+        int secondLargest = Integer.MIN_VALUE;
+
+        for (int i = 0; i < 5; i++) {
+            if (arr[i] > largest) {
+                secondLargest = largest;
+                largest = arr[i];
+            } else if (arr[i] > secondLargest && arr[i] != largest) {
+                secondLargest = arr[i];
+            }
+        }
+
+        if (secondLargest == Integer.MIN_VALUE) {
+            System.out.println("Second largest element does not exist.");
         } else {
-            System.out.println("The number is not a palindrome.");
+            System.out.println("Second largest element = " + secondLargest);
         }
 
         sc.close();

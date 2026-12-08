@@ -1,28 +1,39 @@
 import java.util.Scanner;
 
-public class ques26 {
+class ques26 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+        int[][] matrix = new int[3][3];
 
-        System.out.print("Enter day number (1-7): ");
-        int day = sc.nextInt();
+        System.out.println("Enter elements of matrix:");
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                matrix[i][j] = sc.nextInt();
+            }
+        }
 
-        switch (day) {
-            case 1:
-            case 2:
-            case 3:
-            case 4:
-            case 5:
-                System.out.println("Weekday");
-                break;
+        System.out.println("Upper triangular matrix:");
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                if (i <= j) {
+                    System.out.print(matrix[i][j] + "\t");
+                } else {
+                    System.out.print("0\t");
+                }
+            }
+            System.out.println();
+        }
 
-            case 6:
-            case 7:
-                System.out.println("Weekend");
-                break;
-
-            default:
-                System.out.println("Invalid day number");
+        System.out.println("Lower triangular matrix:");
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                if (i >= j) {
+                    System.out.print(matrix[i][j] + "\t");
+                } else {
+                    System.out.print("0\t");
+                }
+            }
+            System.out.println();
         }
 
         sc.close();

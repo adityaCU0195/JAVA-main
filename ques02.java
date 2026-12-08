@@ -1,23 +1,19 @@
 import java.util.Scanner;
 
-public class ques02 {
+class ques02 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+        int[] arr = new int[10];
 
-        System.out.print("Enter principal: ");
-        double p = sc.nextDouble();
+        System.out.println("Enter 10 integers:");
+        for (int i = 0; i < 10; i++) {
+            arr[i] = sc.nextInt();
+        }
 
-        System.out.print("Enter rate of interest: ");
-        double r = sc.nextDouble();
-
-        System.out.print("Enter time in years: ");
-       double t = sc.nextDouble();
-
-        double amount = p * Math.pow((1 + r / 100), t);
-        double ci = amount - p;
-
-        System.out.println("Compound Interest = " + ci);
-        System.out.println("Amount = " + amount);
+        System.out.println("Array in reverse order:");
+        for (int i = 9; i >= 0; i--) {
+            System.out.print(arr[i] + " ");
+        }
 
         sc.close();
     }

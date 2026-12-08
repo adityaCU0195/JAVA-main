@@ -1,16 +1,23 @@
-public class ques04 {
+import java.util.Scanner;
+
+class ques04 {
     public static void main(String[] args) {
-        int visitors = 10;
+        Scanner sc = new Scanner(System.in);
+        int[] arr = new int[5];
 
-        System.out.println("Initial visitors = " + visitors);
+        System.out.println("Enter 5 integers:");
+        for (int i = 0; i < 5; i++) {
+            arr[i] = sc.nextInt();
+        }
 
-        System.out.println("Postfix increment: " + visitors++);
-        System.out.println("After postfix increment = " + visitors);
+        int max = arr[0];
+        for (int i = 1; i < 5; i++) {
+            if (arr[i] > max) {
+                max = arr[i];
+            }
+        }
 
-        System.out.println("Prefix increment: " + ++visitors);
-        System.out.println("After prefix increment = " + visitors);
-
-        System.out.println("Visitors leaving: " + visitors--);
-        System.out.println("After visitor leaves = " + visitors);
+        System.out.println("Maximum element = " + max);
+        sc.close();
     }
 }

@@ -1,48 +1,23 @@
 import java.util.Scanner;
 
-public class ques09 {
+class ques09 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+        int[][] matrix = new int[3][3];
 
-        System.out.print("Enter first string: ");
-        String str1 = sc.nextLine();
-
-        System.out.print("Enter second string: ");
-        String str2 = sc.nextLine();
-
-        int minLength = str1.length() < str2.length()
-                ? str1.length()
-                : str2.length();
-
-        int result = 0;
-
-        for (int i = 0; i < minLength; i++) {
-            char c1 = str1.charAt(i);
-            char c2 = str2.charAt(i);
-
-            if (c1 < c2) {
-                result = -1;
-                break;
-            } else if (c1 > c2) {
-                result = 1;
-                break;
+        System.out.println("Enter elements of matrix:");
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                matrix[i][j] = sc.nextInt();
             }
         }
 
-        if (result == 0) {
-            if (str1.length() < str2.length()) {
-                result = -1;
-            } else if (str1.length() > str2.length()) {
-                result = 1;
+        for (int i = 0; i < 3; i++) {
+            int sum = 0;
+            for (int j = 0; j < 3; j++) {
+                sum += matrix[i][j];
             }
-        }
-
-        if (result < 0) {
-            System.out.println("First string comes before second string.");
-        } else if (result > 0) {
-            System.out.println("First string comes after second string.");
-        } else {
-            System.out.println("Both strings are equal.");
+            System.out.println("Sum of row " + (i + 1) + " = " + sum);
         }
 
         sc.close();

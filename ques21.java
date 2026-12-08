@@ -1,23 +1,27 @@
 import java.util.Scanner;
 
-public class ques21 {
+class ques21 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+        int[] arr = new int[5];
 
-        System.out.print("Enter a number: ");
-        int num = sc.nextInt();
+        System.out.println("Enter 5 elements:");
+        for (int i = 0; i < 5; i++) {
+            arr[i] = sc.nextInt();
+        }
 
-        int i = 1;
+        int first = arr[0];
 
-        System.out.println("Factors of " + num + ":");
+        for (int i = 0; i < 4; i++) {
+            arr[i] = arr[i + 1];
+        }
 
-        do {
-            if (num % i == 0) {
-                System.out.print(i + " ");
-            }
+        arr[4] = first;
 
-            i++;
-        } while (i <= num);
+        System.out.println("Array after left rotation:");
+        for (int i = 0; i < 5; i++) {
+            System.out.print(arr[i] + " ");
+        }
 
         sc.close();
     }

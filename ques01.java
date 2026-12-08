@@ -1,22 +1,19 @@
 import java.util.Scanner;
 
-public class ques01 {
+class ques01 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+        int[] arr = new int[5];
 
-        System.out.print("Enter side 1: ");
-        double a = sc.nextDouble();
+        System.out.println("Enter 5 integers:");
+        for (int i = 0; i < 5; i++) {
+            arr[i] = sc.nextInt();
+        }
 
-        System.out.print("Enter side 2: ");
-        double b = sc.nextDouble();
-
-        System.out.print("Enter side 3: ");
-        double c = sc.nextDouble();
-
-        double s = (a + b + c) / 2;
-        double area = Math.sqrt(s * (s - a) * (s - b) * (s - c));
-
-        System.out.println("Area of triangle = " + area);
+        System.out.println("Array elements are:");
+        for (int i = 0; i < 5; i++) {
+            System.out.print(arr[i] + " ");
+        }
 
         sc.close();
     }

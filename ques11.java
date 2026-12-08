@@ -1,22 +1,23 @@
 import java.util.Scanner;
 
-public class ques11 {
+class ques11 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+        int[][] matrix = new int[3][3];
 
-        System.out.print("Enter theory percentage: ");
-        double theory = sc.nextDouble();
+        System.out.println("Enter elements of matrix:");
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                matrix[i][j] = sc.nextInt();
+            }
+        }
 
-        System.out.print("Enter practical percentage: ");
-        double practical = sc.nextDouble();
-
-        System.out.print("Enter overall percentage: ");
-        double overall = sc.nextDouble();
-
-        if ((theory >= 40 && practical >= 50) || overall >= 50) {
-            System.out.println("Student passes the course.");
-        } else {
-            System.out.println("Student fails the course.");
+        System.out.println("Transpose of matrix:");
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                System.out.print(matrix[j][i] + "\t");
+            }
+            System.out.println();
         }
 
         sc.close();

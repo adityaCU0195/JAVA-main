@@ -1,21 +1,29 @@
 import java.util.Scanner;
 
-public class ques06 {
+class ques06 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+        int[] arr1 = new int[5];
+        int[] arr2 = new int[5];
 
-        System.out.print("Enter a number: ");
-        double num = sc.nextDouble();
-
-        int steps = 0;
-
-        while (num >= 1) {
-            num /= 2;
-            steps++;
+        System.out.println("Enter 5 integers:");
+        for (int i = 0; i < 5; i++) {
+            arr1[i] = sc.nextInt();
         }
 
-        System.out.println("Number of steps = " + steps);
-        System.out.println("Final value = " + num);
+        for (int i = 0; i < 5; i++) {
+            arr2[i] = arr1[i];
+        }
+
+        System.out.println("Original array:");
+        for (int i = 0; i < 5; i++) {
+            System.out.print(arr1[i] + " ");
+        }
+
+        System.out.println("\nCopied array:");
+        for (int i = 0; i < 5; i++) {
+            System.out.print(arr2[i] + " ");
+        }
 
         sc.close();
     }

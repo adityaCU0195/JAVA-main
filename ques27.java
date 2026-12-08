@@ -1,39 +1,27 @@
 import java.util.Scanner;
 
-public class ques27 {
+class ques27 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+        int[][] matrix = new int[4][4];
 
-        System.out.print("Enter grade (A-F): ");
-        char grade = sc.next().toUpperCase().charAt(0);
+        System.out.println("Enter elements of 4 x 4 matrix:");
+        for (int i = 0; i < 4; i++) {
+            for (int j = 0; j < 4; j++) {
+                matrix[i][j] = sc.nextInt();
+            }
+        }
 
-        switch (grade) {
-            case 'A':
-                System.out.println("Excellent");
-                break;
-
-            case 'B':
-                System.out.println("Good");
-                break;
-
-            case 'C':
-                System.out.println("Average");
-                break;
-
-            case 'D':
-                System.out.println("Below Average");
-                break;
-
-            case 'E':
-                System.out.println("Poor");
-                break;
-
-            case 'F':
-                System.out.println("Fail");
-                break;
-
-            default:
-                System.out.println("Invalid grade");
+        System.out.println("Boundary elements:");
+        for (int i = 0; i < 4; i++) {
+            for (int j = 0; j < 4; j++) {
+                if (i == 0 || i == 3 || j == 0 || j == 3) {
+                    System.out.print(matrix[i][j] + "\t");
+                } else {
+                    System.out.print(" \t");
+                }
+            }
+            System.out.println();
         }
 
         sc.close();

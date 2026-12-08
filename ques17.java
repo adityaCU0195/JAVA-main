@@ -1,17 +1,32 @@
 import java.util.Scanner;
 
-public class ques17 {
+class ques17 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+        int[][][] arr = new int[2][2][2];
 
-        System.out.print("Enter an integer: ");
-        int num = sc.nextInt();
+        System.out.println("Enter 8 elements:");
+        for (int i = 0; i < 2; i++) {
+            for (int j = 0; j < 2; j++) {
+                for (int k = 0; k < 2; k++) {
+                    arr[i][j][k] = sc.nextInt();
+                }
+            }
+        }
 
-        int rotated = (num << 2) | (num >>> 30);
+        int max = arr[0][0][0];
 
-        System.out.println("Original number = " + num);
-        System.out.println("After left rotation by 2 bits = " + rotated);
+        for (int i = 0; i < 2; i++) {
+            for (int j = 0; j < 2; j++) {
+                for (int k = 0; k < 2; k++) {
+                    if (arr[i][j][k] > max) {
+                        max = arr[i][j][k];
+                    }
+                }
+            }
+        }
 
+        System.out.println("Maximum element = " + max);
         sc.close();
     }
 }

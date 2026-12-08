@@ -1,24 +1,27 @@
-public class ques25 {
+import java.util.Scanner;
+
+class ques25 {
     public static void main(String[] args) {
-        int[][] marks = {
-            {80, 75, 90},
-            {70, 85, 80},
-            {90, 95, 85}
-        };
+        Scanner sc = new Scanner(System.in);
+        int[][] matrix = new int[3][3];
+        int mainSum = 0;
+        int secondarySum = 0;
 
-        int sum = 0;
-        int count = 0;
-
-        for (int[] student : marks) {
-            for (int mark : student) {
-                sum += mark;
-                count++;
+        System.out.println("Enter elements of 3 x 3 matrix:");
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                matrix[i][j] = sc.nextInt();
             }
         }
 
-        double average = (double) sum / count;
+        for (int i = 0; i < 3; i++) {
+            mainSum += matrix[i][i];
+            secondarySum += matrix[i][2 - i];
+        }
 
-        System.out.println("Total marks = " + sum);
-        System.out.println("Average marks = " + average);
+        System.out.println("Sum of main diagonal = " + mainSum);
+        System.out.println("Sum of secondary diagonal = " + secondarySum);
+
+        sc.close();
     }
 }

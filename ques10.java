@@ -1,27 +1,23 @@
 import java.util.Scanner;
 
-public class ques10 {
+class ques10 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+        int[][] matrix = new int[3][3];
 
-        System.out.print("Enter year: ");
-        int year = sc.nextInt();
+        System.out.println("Enter elements of matrix:");
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                matrix[i][j] = sc.nextInt();
+            }
+        }
 
-        System.out.print("Enter lower range: ");
-        int lower = sc.nextInt();
-
-        System.out.print("Enter upper range: ");
-        int upper = sc.nextInt();
-
-        boolean leapYear = (year % 400 == 0) ||
-                           (year % 4 == 0 && year % 100 != 0);
-
-        boolean inRange = year >= lower && year <= upper;
-
-        if (leapYear && inRange) {
-            System.out.println("The year is a leap year and is within the range.");
-        } else {
-            System.out.println("The condition is not satisfied.");
+        for (int j = 0; j < 3; j++) {
+            int sum = 0;
+            for (int i = 0; i < 3; i++) {
+                sum += matrix[i][j];
+            }
+            System.out.println("Sum of column " + (j + 1) + " = " + sum);
         }
 
         sc.close();

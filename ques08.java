@@ -1,24 +1,20 @@
 import java.util.Scanner;
 
-public class ques08 {
+class ques08 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+        int[][] matrix = new int[3][3];
+        int sum = 0;
 
-        System.out.print("Enter angle 1: ");
-        int a = sc.nextInt();
-
-        System.out.print("Enter angle 2: ");
-        int b = sc.nextInt();
-
-        System.out.print("Enter angle 3: ");
-        int c = sc.nextInt();
-
-        if (a > 0 && b > 0 && c > 0 && a + b + c == 180) {
-            System.out.println("The angles form a valid triangle.");
-        } else {
-            System.out.println("The angles do not form a valid triangle.");
+        System.out.println("Enter elements of matrix:");
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                matrix[i][j] = sc.nextInt();
+                sum += matrix[i][j];
+            }
         }
 
+        System.out.println("Sum of all elements = " + sum);
         sc.close();
     }
 }
