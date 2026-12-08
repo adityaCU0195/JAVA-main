@@ -1,25 +1,26 @@
-import java.util.Scanner;
+class Laptop {
+    String brand;
+    int RAM;
+    static String os = "Windows";
 
-class ques09 {
+    Laptop(String brand, int RAM) {
+        this.brand = brand;
+        this.RAM = RAM;
+    }
+
+    void display() {
+        String laptopBrand = brand;
+        int laptopRAM = RAM;
+
+        System.out.println("Brand: " + laptopBrand);
+        System.out.println("RAM: " + laptopRAM + " GB");
+        System.out.println("Operating System: " + os);
+    }
+}
+
+public class ques09 {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int[][] matrix = new int[3][3];
-
-        System.out.println("Enter elements of matrix:");
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                matrix[i][j] = sc.nextInt();
-            }
-        }
-
-        for (int i = 0; i < 3; i++) {
-            int sum = 0;
-            for (int j = 0; j < 3; j++) {
-                sum += matrix[i][j];
-            }
-            System.out.println("Sum of row " + (i + 1) + " = " + sum);
-        }
-
-        sc.close();
+        Laptop laptop = new Laptop("Dell", 16);
+        laptop.display();
     }
 }

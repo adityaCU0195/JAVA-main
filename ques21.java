@@ -1,28 +1,31 @@
-import java.util.Scanner;
+class Palindrome {
+    static int countChecks = 0;
 
-class ques21 {
+    void check(int number) {
+        int original = number;
+        int reverse = 0;
+
+        while (number != 0) {
+            int digit = number % 10;
+            reverse = reverse * 10 + digit;
+            number = number / 10;
+        }
+
+        countChecks++;
+
+        if (original == reverse) {
+            System.out.println(original + " is a Palindrome.");
+        } else {
+            System.out.println(original + " is not a Palindrome.");
+        }
+    }
+}
+
+public class ques21 {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int[] arr = new int[5];
+        Palindrome p = new Palindrome();
+        p.check(121);
 
-        System.out.println("Enter 5 elements:");
-        for (int i = 0; i < 5; i++) {
-            arr[i] = sc.nextInt();
-        }
-
-        int first = arr[0];
-
-        for (int i = 0; i < 4; i++) {
-            arr[i] = arr[i + 1];
-        }
-
-        arr[4] = first;
-
-        System.out.println("Array after left rotation:");
-        for (int i = 0; i < 5; i++) {
-            System.out.print(arr[i] + " ");
-        }
-
-        sc.close();
+        System.out.println("Total Checks: " + Palindrome.countChecks);
     }
 }

@@ -1,25 +1,44 @@
-import java.util.Scanner;
+class Calculator {
+    static int operationsCount = 0;
 
-class ques11 {
+    void add(double a, double b) {
+        double result = a + b;
+        operationsCount++;
+        System.out.println("Addition: " + result);
+    }
+
+    void subtract(double a, double b) {
+        double result = a - b;
+        operationsCount++;
+        System.out.println("Subtraction: " + result);
+    }
+
+    void multiply(double a, double b) {
+        double result = a * b;
+        operationsCount++;
+        System.out.println("Multiplication: " + result);
+    }
+
+    void divide(double a, double b) {
+        if (b != 0) {
+            double result = a / b;
+            operationsCount++;
+            System.out.println("Division: " + result);
+        } else {
+            System.out.println("Cannot divide by zero.");
+        }
+    }
+}
+
+public class ques11 {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int[][] matrix = new int[3][3];
+        Calculator c = new Calculator();
 
-        System.out.println("Enter elements of matrix:");
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                matrix[i][j] = sc.nextInt();
-            }
-        }
+        c.add(20, 10);
+        c.subtract(20, 10);
+        c.multiply(20, 10);
+        c.divide(20, 10);
 
-        System.out.println("Transpose of matrix:");
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                System.out.print(matrix[j][i] + "\t");
-            }
-            System.out.println();
-        }
-
-        sc.close();
+        System.out.println("Total Operations: " + Calculator.operationsCount);
     }
 }

@@ -1,23 +1,36 @@
-import java.util.Random;
+class Employee {
+    String name;
+    double salary;
+    static String organization = "Tech Corp";
+
+    Employee(String name, double salary) {
+        this.name = name;
+        this.salary = salary;
+    }
+
+    static void compare(Employee e1, Employee e2) {
+        double salary1 = e1.salary;
+        double salary2 = e2.salary;
+
+        System.out.println("Organization: " + organization);
+        System.out.println(e1.name + " Salary: " + salary1);
+        System.out.println(e2.name + " Salary: " + salary2);
+
+        if (salary1 > salary2) {
+            System.out.println(e1.name + " has higher salary.");
+        } else if (salary2 > salary1) {
+            System.out.println(e2.name + " has higher salary.");
+        } else {
+            System.out.println("Both employees have equal salaries.");
+        }
+    }
+}
 
 public class ques29 {
     public static void main(String[] args) {
-        Random random = new Random();
+        Employee e1 = new Employee("Rahul", 60000);
+        Employee e2 = new Employee("Amit", 50000);
 
-        int count = 0;
-
-        while (true) {
-            int num = random.nextInt(100) + 1;
-            count++;
-
-            System.out.println("Generated number: " + num);
-
-            if (num % 7 == 0 && num % 13 == 0) {
-                System.out.println("Number divisible by both 7 and 13 found: " + num);
-                break;
-            }
-        }
-
-        System.out.println("Numbers generated = " + count);
+        Employee.compare(e1, e2);
     }
 }

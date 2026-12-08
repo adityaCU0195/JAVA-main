@@ -1,29 +1,38 @@
-import java.util.Scanner;
+class Triangle {
+    double a;
+    double b;
+    double c;
 
-class ques16 {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int[][][] arr = new int[2][2][2];
-        int positive = 0;
-        int negative = 0;
+    static String type = "Scalene/Isosceles/Equilateral";
 
-        System.out.println("Enter 8 elements:");
-        for (int i = 0; i < 2; i++) {
-            for (int j = 0; j < 2; j++) {
-                for (int k = 0; k < 2; k++) {
-                    arr[i][j][k] = sc.nextInt();
+    Triangle(double a, double b, double c) {
+        this.a = a;
+        this.b = b;
+        this.c = c;
+    }
 
-                    if (arr[i][j][k] > 0) {
-                        positive++;
-                    } else if (arr[i][j][k] < 0) {
-                        negative++;
-                    }
-                }
-            }
+    void checkValidity() {
+        boolean valid = (a + b > c) &&
+                        (b + c > a) &&
+                        (a + c > b);
+
+        System.out.println("Triangle Type Options: " + type);
+
+        if (!valid) {
+            System.out.println("Invalid Triangle");
+        } else if (a == b && b == c) {
+            System.out.println("Valid Equilateral Triangle");
+        } else if (a == b || b == c || a == c) {
+            System.out.println("Valid Isosceles Triangle");
+        } else {
+            System.out.println("Valid Scalene Triangle");
         }
+    }
+}
 
-        System.out.println("Positive numbers = " + positive);
-        System.out.println("Negative numbers = " + negative);
-        sc.close();
+public class ques16 {
+    public static void main(String[] args) {
+        Triangle t = new Triangle(5, 5, 6);
+        t.checkValidity();
     }
 }

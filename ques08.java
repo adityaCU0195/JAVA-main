@@ -1,20 +1,26 @@
-import java.util.Scanner;
+class Pen {
+    String color;
+    String type;
+    static String manufacturer = "Cello";
 
-class ques08 {
+    Pen(String color, String type) {
+        this.color = color;
+        this.type = type;
+    }
+
+    void display() {
+        String penColor = color;
+        String penType = type;
+
+        System.out.println("Color: " + penColor);
+        System.out.println("Type: " + penType);
+        System.out.println("Manufacturer: " + manufacturer);
+    }
+}
+
+public class ques08 {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int[][] matrix = new int[3][3];
-        int sum = 0;
-
-        System.out.println("Enter elements of matrix:");
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                matrix[i][j] = sc.nextInt();
-                sum += matrix[i][j];
-            }
-        }
-
-        System.out.println("Sum of all elements = " + sum);
-        sc.close();
+        Pen p = new Pen("Blue", "Ball Pen");
+        p.display();
     }
 }

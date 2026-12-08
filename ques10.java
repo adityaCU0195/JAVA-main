@@ -1,25 +1,30 @@
-import java.util.Scanner;
+class Movie {
+    String name;
+    String genre;
+    double rating;
+    static String industry = "Bollywood";
 
-class ques10 {
+    Movie(String name, String genre, double rating) {
+        this.name = name;
+        this.genre = genre;
+        this.rating = rating;
+    }
+
+    void display() {
+        String movieName = name;
+        String movieGenre = genre;
+        double movieRating = rating;
+
+        System.out.println("Name: " + movieName);
+        System.out.println("Genre: " + movieGenre);
+        System.out.println("Rating: " + movieRating);
+        System.out.println("Industry: " + industry);
+    }
+}
+
+public class ques10 {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int[][] matrix = new int[3][3];
-
-        System.out.println("Enter elements of matrix:");
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                matrix[i][j] = sc.nextInt();
-            }
-        }
-
-        for (int j = 0; j < 3; j++) {
-            int sum = 0;
-            for (int i = 0; i < 3; i++) {
-                sum += matrix[i][j];
-            }
-            System.out.println("Sum of column " + (j + 1) + " = " + sum);
-        }
-
-        sc.close();
+        Movie m = new Movie("3 Idiots", "Comedy Drama", 8.4);
+        m.display();
     }
 }

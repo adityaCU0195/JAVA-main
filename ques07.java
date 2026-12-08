@@ -1,25 +1,34 @@
-import java.util.Scanner;
+class BankAccount {
+    long accountNumber;
+    double balance;
+    static String bankName = "State Bank";
 
-class ques07 {
+    BankAccount(long accountNumber, double balance) {
+        this.accountNumber = accountNumber;
+        this.balance = balance;
+    }
+
+    void deposit(double amount) {
+        double depositAmount = amount;
+        double newBalance = balance + depositAmount;
+
+        balance = newBalance;
+
+        System.out.println("Deposited: " + depositAmount);
+        System.out.println("Balance: " + balance);
+    }
+
+    void display() {
+        System.out.println("Account Number: " + accountNumber);
+        System.out.println("Bank: " + bankName);
+    }
+}
+
+public class ques07 {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int[][] matrix = new int[3][3];
+        BankAccount account = new BankAccount(123456789, 10000);
 
-        System.out.println("Enter elements of 3 x 3 matrix:");
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                matrix[i][j] = sc.nextInt();
-            }
-        }
-
-        System.out.println("Matrix:");
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                System.out.print(matrix[i][j] + "\t");
-            }
-            System.out.println();
-        }
-
-        sc.close();
+        account.display();
+        account.deposit(5000);
     }
 }

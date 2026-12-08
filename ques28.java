@@ -1,35 +1,21 @@
-import java.util.Scanner;
+class WordCounter {
+    static String language = "English";
 
-class ques28 {
+    void countWords(String sentence) {
+        String trimmedSentence = sentence.trim();
+        String[] words = trimmedSentence.split("\\s+");
+        int count = words.length;
+
+        System.out.println("Language: " + language);
+        System.out.println("Sentence: " + sentence);
+        System.out.println("Number of Words: " + count);
+    }
+}
+
+public class ques28 {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int[][] matrix = new int[3][3];
+        WordCounter w = new WordCounter();
 
-        System.out.println("Enter elements of matrix:");
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                matrix[i][j] = sc.nextInt();
-            }
-        }
-
-        System.out.print("Enter element to search: ");
-        int search = sc.nextInt();
-        boolean found = false;
-
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                if (matrix[i][j] == search) {
-                    System.out.println("Element found at row "
-                            + (i + 1) + ", column " + (j + 1));
-                    found = true;
-                }
-            }
-        }
-
-        if (!found) {
-            System.out.println("Element not found.");
-        }
-
-        sc.close();
+        w.countWords("Java is a powerful programming language");
     }
 }

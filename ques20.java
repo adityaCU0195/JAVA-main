@@ -1,30 +1,32 @@
-import java.util.Scanner;
+class BankAccount {
+    double balance;
+    static String bankCode = "BANK101";
 
-class ques20 {
+    BankAccount(double balance) {
+        this.balance = balance;
+    }
+
+    void withdraw(double amount) {
+        double withdrawalAmount = amount;
+
+        if (withdrawalAmount <= balance) {
+            balance = balance - withdrawalAmount;
+
+            System.out.println("Withdrawal Successful");
+            System.out.println("Withdrawn: " + withdrawalAmount);
+            System.out.println("Remaining Balance: " + balance);
+        } else {
+            System.out.println("Withdrawal Failed");
+            System.out.println("Insufficient Balance");
+        }
+    }
+}
+
+public class ques20 {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int[][] marks = new int[3][];
+        BankAccount account = new BankAccount(10000);
 
-        marks[0] = new int[3];
-        marks[1] = new int[4];
-        marks[2] = new int[2];
-
-        for (int i = 0; i < marks.length; i++) {
-            System.out.println("Enter marks for Student " + (i + 1) + ":");
-            for (int j = 0; j < marks[i].length; j++) {
-                marks[i][j] = sc.nextInt();
-            }
-        }
-
-        System.out.println("\nStudent Marks:");
-        for (int i = 0; i < marks.length; i++) {
-            System.out.print("Student " + (i + 1) + ": ");
-            for (int j = 0; j < marks[i].length; j++) {
-                System.out.print(marks[i][j] + " ");
-            }
-            System.out.println();
-        }
-
-        sc.close();
+        System.out.println("Bank Code: " + BankAccount.bankCode);
+        account.withdraw(3000);
     }
 }

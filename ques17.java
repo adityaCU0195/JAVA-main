@@ -1,32 +1,37 @@
-import java.util.Scanner;
+class StudentGrade {
+    String name;
+    int marks;
+    static int passingMarks = 40;
 
-class ques17 {
+    StudentGrade(String name, int marks) {
+        this.name = name;
+        this.marks = marks;
+    }
+
+    void assignGrade() {
+        char grade;
+
+        if (marks < passingMarks) {
+            grade = 'F';
+        } else if (marks >= 90) {
+            grade = 'A';
+        } else if (marks >= 75) {
+            grade = 'B';
+        } else if (marks >= 60) {
+            grade = 'C';
+        } else {
+            grade = 'D';
+        }
+
+        System.out.println("Name: " + name);
+        System.out.println("Marks: " + marks);
+        System.out.println("Grade: " + grade);
+    }
+}
+
+public class ques17 {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int[][][] arr = new int[2][2][2];
-
-        System.out.println("Enter 8 elements:");
-        for (int i = 0; i < 2; i++) {
-            for (int j = 0; j < 2; j++) {
-                for (int k = 0; k < 2; k++) {
-                    arr[i][j][k] = sc.nextInt();
-                }
-            }
-        }
-
-        int max = arr[0][0][0];
-
-        for (int i = 0; i < 2; i++) {
-            for (int j = 0; j < 2; j++) {
-                for (int k = 0; k < 2; k++) {
-                    if (arr[i][j][k] > max) {
-                        max = arr[i][j][k];
-                    }
-                }
-            }
-        }
-
-        System.out.println("Maximum element = " + max);
-        sc.close();
+        StudentGrade s = new StudentGrade("Ravi", 82);
+        s.assignGrade();
     }
 }

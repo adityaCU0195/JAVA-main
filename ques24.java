@@ -1,38 +1,31 @@
-import java.util.Scanner;
+class Fibonacci {
+    static int seriesCount = 0;
 
-class ques24 {
+    void display(int n) {
+        int first = 0;
+        int second = 1;
+
+        System.out.print("Fibonacci Series: ");
+
+        for (int i = 1; i <= n; i++) {
+            System.out.print(first + " ");
+
+            int next = first + second;
+            first = second;
+            second = next;
+        }
+
+        seriesCount++;
+    }
+}
+
+public class ques24 {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int[] arr = new int[7];
-        int[] result = new int[7];
-        int size = 0;
+        Fibonacci f = new Fibonacci();
 
-        System.out.println("Enter 7 elements:");
-        for (int i = 0; i < 7; i++) {
-            arr[i] = sc.nextInt();
-        }
+        f.display(10);
 
-        for (int i = 0; i < 7; i++) {
-            boolean duplicate = false;
-
-            for (int j = 0; j < size; j++) {
-                if (arr[i] == result[j]) {
-                    duplicate = true;
-                    break;
-                }
-            }
-
-            if (!duplicate) {
-                result[size] = arr[i];
-                size++;
-            }
-        }
-
-        System.out.println("Array after removing duplicates:");
-        for (int i = 0; i < size; i++) {
-            System.out.print(result[i] + " ");
-        }
-
-        sc.close();
+        System.out.println();
+        System.out.println("Series Count: " + Fibonacci.seriesCount);
     }
 }

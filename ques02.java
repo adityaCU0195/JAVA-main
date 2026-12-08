@@ -1,20 +1,29 @@
-import java.util.Scanner;
+class Rectangle {
+    double length;
+    double breadth;
+    static String shapeName = "Rectangle";
 
-class ques02 {
+    Rectangle(double length, double breadth) {
+        this.length = length;
+        this.breadth = breadth;
+    }
+
+    void calculateArea() {
+        double area = length * breadth;
+
+        System.out.println("Shape: " + shapeName);
+        System.out.println("Length: " + length);
+        System.out.println("Breadth: " + breadth);
+        System.out.println("Area: " + area);
+    }
+}
+
+public class ques02 {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int[] arr = new int[10];
+        double l = 10;
+        double b = 5;
 
-        System.out.println("Enter 10 integers:");
-        for (int i = 0; i < 10; i++) {
-            arr[i] = sc.nextInt();
-        }
-
-        System.out.println("Array in reverse order:");
-        for (int i = 9; i >= 0; i--) {
-            System.out.print(arr[i] + " ");
-        }
-
-        sc.close();
+        Rectangle r = new Rectangle(l, b);
+        r.calculateArea();
     }
 }

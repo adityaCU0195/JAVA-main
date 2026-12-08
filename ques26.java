@@ -1,41 +1,59 @@
-import java.util.Scanner;
+class Matrix {
+    int[][] matrix;
+    static String matrixType = "2x2 Matrix";
 
-class ques26 {
+    Matrix(int[][] matrix) {
+        this.matrix = matrix;
+    }
+
+    static void add(Matrix m1, Matrix m2) {
+        int[][] result = new int[2][2];
+
+        System.out.println("Addition:");
+
+        for (int i = 0; i < 2; i++) {
+            for (int j = 0; j < 2; j++) {
+                result[i][j] = m1.matrix[i][j] + m2.matrix[i][j];
+                System.out.print(result[i][j] + " ");
+            }
+            System.out.println();
+        }
+    }
+
+    static void subtract(Matrix m1, Matrix m2) {
+        int[][] result = new int[2][2];
+
+        System.out.println("Subtraction:");
+
+        for (int i = 0; i < 2; i++) {
+            for (int j = 0; j < 2; j++) {
+                result[i][j] = m1.matrix[i][j] - m2.matrix[i][j];
+                System.out.print(result[i][j] + " ");
+            }
+            System.out.println();
+        }
+    }
+}
+
+public class ques26 {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int[][] matrix = new int[3][3];
 
-        System.out.println("Enter elements of matrix:");
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                matrix[i][j] = sc.nextInt();
-            }
-        }
+        int[][] a = {
+            {1, 2},
+            {3, 4}
+        };
 
-        System.out.println("Upper triangular matrix:");
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                if (i <= j) {
-                    System.out.print(matrix[i][j] + "\t");
-                } else {
-                    System.out.print("0\t");
-                }
-            }
-            System.out.println();
-        }
+        int[][] b = {
+            {5, 6},
+            {7, 8}
+        };
 
-        System.out.println("Lower triangular matrix:");
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                if (i >= j) {
-                    System.out.print(matrix[i][j] + "\t");
-                } else {
-                    System.out.print("0\t");
-                }
-            }
-            System.out.println();
-        }
+        Matrix m1 = new Matrix(a);
+        Matrix m2 = new Matrix(b);
 
-        sc.close();
+        System.out.println("Matrix Type: " + Matrix.matrixType);
+
+        Matrix.add(m1, m2);
+        Matrix.subtract(m1, m2);
     }
 }

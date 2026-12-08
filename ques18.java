@@ -1,39 +1,33 @@
-import java.util.Scanner;
+class ElectricBill {
+    int units;
+    static double fixedCharge = 100;
 
-class ques18 {
+    ElectricBill(int units) {
+        this.units = units;
+    }
+
+    void calculateBill() {
+        double energyCharge;
+
+        if (units <= 100) {
+            energyCharge = units * 2;
+        } else if (units <= 200) {
+            energyCharge = 100 * 2 + (units - 100) * 3;
+        } else {
+            energyCharge = 100 * 2 + 100 * 3 + (units - 200) * 5;
+        }
+
+        double totalBill = fixedCharge + energyCharge;
+
+        System.out.println("Units: " + units);
+        System.out.println("Fixed Charge: " + fixedCharge);
+        System.out.println("Total Bill: " + totalBill);
+    }
+}
+
+public class ques18 {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int[][][] arr = new int[2][2][2];
-
-        System.out.println("Enter 8 elements:");
-        for (int i = 0; i < 2; i++) {
-            for (int j = 0; j < 2; j++) {
-                for (int k = 0; k < 2; k++) {
-                    arr[i][j][k] = sc.nextInt();
-                }
-            }
-        }
-
-        System.out.print("Enter element to search: ");
-        int search = sc.nextInt();
-        boolean found = false;
-
-        for (int i = 0; i < 2; i++) {
-            for (int j = 0; j < 2; j++) {
-                for (int k = 0; k < 2; k++) {
-                    if (arr[i][j][k] == search) {
-                        System.out.println("Element found at position: ["
-                                + i + "][" + j + "][" + k + "]");
-                        found = true;
-                    }
-                }
-            }
-        }
-
-        if (!found) {
-            System.out.println("Element not found.");
-        }
-
-        sc.close();
+        ElectricBill bill = new ElectricBill(250);
+        bill.calculateBill();
     }
 }

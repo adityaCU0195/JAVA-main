@@ -1,40 +1,27 @@
-import java.util.Scanner;
+class StudentMarks {
+    double marks1;
+    double marks2;
+    double marks3;
+    static String universityName = "COER University";
 
-class ques12 {
+    StudentMarks(double marks1, double marks2, double marks3) {
+        this.marks1 = marks1;
+        this.marks2 = marks2;
+        this.marks3 = marks3;
+    }
+
+    void calculateAverage() {
+        double total = marks1 + marks2 + marks3;
+        double average = total / 3;
+
+        System.out.println("University: " + universityName);
+        System.out.println("Average Marks: " + average);
+    }
+}
+
+public class ques12 {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int[][] a = new int[2][2];
-        int[][] b = new int[2][2];
-        int[][] sum = new int[2][2];
-
-        System.out.println("Enter elements of first matrix:");
-        for (int i = 0; i < 2; i++) {
-            for (int j = 0; j < 2; j++) {
-                a[i][j] = sc.nextInt();
-            }
-        }
-
-        System.out.println("Enter elements of second matrix:");
-        for (int i = 0; i < 2; i++) {
-            for (int j = 0; j < 2; j++) {
-                b[i][j] = sc.nextInt();
-            }
-        }
-
-        for (int i = 0; i < 2; i++) {
-            for (int j = 0; j < 2; j++) {
-                sum[i][j] = a[i][j] + b[i][j];
-            }
-        }
-
-        System.out.println("Sum of matrices:");
-        for (int i = 0; i < 2; i++) {
-            for (int j = 0; j < 2; j++) {
-                System.out.print(sum[i][j] + "\t");
-            }
-            System.out.println();
-        }
-
-        sc.close();
+        StudentMarks s = new StudentMarks(80, 75, 90);
+        s.calculateAverage();
     }
 }

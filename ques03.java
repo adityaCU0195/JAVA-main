@@ -1,18 +1,26 @@
-import java.util.Scanner;
+class Circle {
+    double radius;
+    static double PI = 3.14;
 
-class ques03 {
+    Circle(double radius) {
+        this.radius = radius;
+    }
+
+    void calculate() {
+        double area = PI * radius * radius;
+        double circumference = 2 * PI * radius;
+
+        System.out.println("Radius: " + radius);
+        System.out.println("Area: " + area);
+        System.out.println("Circumference: " + circumference);
+    }
+}
+
+public class ques03 {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int[] arr = new int[5];
-        int sum = 0;
+        double r = 7;
 
-        System.out.println("Enter 5 integers:");
-        for (int i = 0; i < 5; i++) {
-            arr[i] = sc.nextInt();
-            sum += arr[i];
-        }
-
-        System.out.println("Sum = " + sum);
-        sc.close();
+        Circle c = new Circle(r);
+        c.calculate();
     }
 }

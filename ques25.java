@@ -1,27 +1,25 @@
-import java.util.Scanner;
+class Factorial {
+    static int totalCalls = 0;
 
-class ques25 {
+    void calculate(int number) {
+        long factorial = 1;
+
+        for (int i = 1; i <= number; i++) {
+            factorial = factorial * i;
+        }
+
+        totalCalls++;
+
+        System.out.println("Factorial of " + number + " = " + factorial);
+    }
+}
+
+public class ques25 {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int[][] matrix = new int[3][3];
-        int mainSum = 0;
-        int secondarySum = 0;
+        Factorial f = new Factorial();
 
-        System.out.println("Enter elements of 3 x 3 matrix:");
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                matrix[i][j] = sc.nextInt();
-            }
-        }
+        f.calculate(5);
 
-        for (int i = 0; i < 3; i++) {
-            mainSum += matrix[i][i];
-            secondarySum += matrix[i][2 - i];
-        }
-
-        System.out.println("Sum of main diagonal = " + mainSum);
-        System.out.println("Sum of secondary diagonal = " + secondarySum);
-
-        sc.close();
+        System.out.println("Total Calls: " + Factorial.totalCalls);
     }
 }

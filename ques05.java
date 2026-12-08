@@ -1,24 +1,34 @@
-import java.util.Scanner;
+class Book {
+    String title;
+    String author;
+    double price;
+    static String publisher = "ABC Publications";
 
-class ques05 {
+    Book(String title, String author, double price) {
+        this.title = title;
+        this.author = author;
+        this.price = price;
+    }
+
+    void display() {
+        String bookTitle = title;
+        String bookAuthor = author;
+        double bookPrice = price;
+
+        System.out.println("Title: " + bookTitle);
+        System.out.println("Author: " + bookAuthor);
+        System.out.println("Price: " + bookPrice);
+        System.out.println("Publisher: " + publisher);
+    }
+}
+
+public class ques05 {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int[] arr = new int[6];
-        int even = 0, odd = 0;
+        String title = "Java Programming";
+        String author = "James";
+        double price = 450;
 
-        System.out.println("Enter 6 integers:");
-        for (int i = 0; i < 6; i++) {
-            arr[i] = sc.nextInt();
-
-            if (arr[i] % 2 == 0) {
-                even++;
-            } else {
-                odd++;
-            }
-        }
-
-        System.out.println("Even numbers = " + even);
-        System.out.println("Odd numbers = " + odd);
-        sc.close();
+        Book b = new Book(title, author, price);
+        b.display();
     }
 }

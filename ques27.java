@@ -1,29 +1,27 @@
-import java.util.Scanner;
+class StringReverse {
+    static int totalReversals = 0;
 
-class ques27 {
+    void reverse(String text) {
+        String reversed = "";
+
+        for (int i = text.length() - 1; i >= 0; i--) {
+            reversed = reversed + text.charAt(i);
+        }
+
+        totalReversals++;
+
+        System.out.println("Original String: " + text);
+        System.out.println("Reversed String: " + reversed);
+    }
+}
+
+public class ques27 {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int[][] matrix = new int[4][4];
+        StringReverse s = new StringReverse();
 
-        System.out.println("Enter elements of 4 x 4 matrix:");
-        for (int i = 0; i < 4; i++) {
-            for (int j = 0; j < 4; j++) {
-                matrix[i][j] = sc.nextInt();
-            }
-        }
+        s.reverse("Java");
 
-        System.out.println("Boundary elements:");
-        for (int i = 0; i < 4; i++) {
-            for (int j = 0; j < 4; j++) {
-                if (i == 0 || i == 3 || j == 0 || j == 3) {
-                    System.out.print(matrix[i][j] + "\t");
-                } else {
-                    System.out.print(" \t");
-                }
-            }
-            System.out.println();
-        }
-
-        sc.close();
+        System.out.println("Total Reversals: "
+                + StringReverse.totalReversals);
     }
 }
