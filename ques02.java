@@ -1,24 +1,10 @@
-class Result<T> {
-    private T marks;
-
-    Result(T marks) {
-        this.marks = marks;
-    }
-
-    void display() {
-        System.out.println("Marks: " + marks);
-    }
-}
-
+import java.util.ArrayList;
 public class ques02 {
     public static void main(String[] args) {
-        Result<Integer> r1 = new Result<>(85);
-        Result<Double> r2 = new Result<>(92.5);
-
-        System.out.println("Integer Result:");
-        r1.display();
-
-        System.out.println("Double Result:");
-        r2.display();
+        ArrayList<Integer> marks = new ArrayList<>();
+        marks.add(85); marks.add(90); marks.add(78); marks.add(92); marks.add(88);
+        System.out.println("First Element: " + marks.get(0));
+        System.out.println("Middle Element: " + marks.get(2));
+        System.out.println("Last Element: " + marks.get(4));
     }
 }

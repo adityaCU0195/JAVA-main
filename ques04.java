@@ -1,23 +1,10 @@
-class Pair<T, U> {
-    private T employeeId;
-    private U employeeName;
-
-    Pair(T employeeId, U employeeName) {
-        this.employeeId = employeeId;
-        this.employeeName = employeeName;
-    }
-
-    void display() {
-        System.out.println("Employee ID: " + employeeId);
-        System.out.println("Employee Name: " + employeeName);
-    }
-}
-
+import java.util.HashSet;
 public class ques04 {
     public static void main(String[] args) {
-        Pair<Integer, String> employee =
-                new Pair<>(101, "Rahul");
-
-        employee.display();
+        HashSet<String> departments = new HashSet<>();
+        departments.add("Computer Science"); departments.add("Management"); departments.add("Computer Science");
+        departments.add("Electrical"); departments.add("Management"); departments.add("Mechanical");
+        System.out.println("Unique Departments:");
+        for (String department : departments) System.out.println(department);
     }
 }

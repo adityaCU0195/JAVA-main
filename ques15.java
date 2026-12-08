@@ -1,98 +1,68 @@
 import java.util.ArrayList;
-
-class Student<T, U, V> {
-    private T id;
-    private U name;
-    private V marks;
-
-    Student(T id, U name, V marks) {
-        this.id = id;
-        this.name = name;
-        this.marks = marks;
-    }
-
-    T getId() {
-        return id;
-    }
-
-    U getName() {
-        return name;
-    }
-
-    V getMarks() {
-        return marks;
-    }
-
-    void display() {
-        System.out.println(
-            "ID: " + id +
-            ", Name: " + name +
-            ", Marks: " + marks
-        );
-    }
-}
-
+import java.util.HashSet;
+import java.util.ListIterator;
+import java.util.Scanner;
+import java.util.TreeSet;
 public class ques15 {
-
-    public static void displayStudents(
-            ArrayList<Student<Integer, String, Double>> students) {
-
-        System.out.println("All Students:");
-
-        for (Student<Integer, String, Double> student : students) {
-            student.display();
-        }
+    static ArrayList<String> studentRecords = new ArrayList<>();
+    static HashSet<Integer> studentIds = new HashSet<>();
+    static TreeSet<Integer> sortedStudentIds = new TreeSet<>();
+    static Scanner sc = new Scanner(System.in);
+    public static void addStudent() {
+        System.out.print("Enter Student ID: "); int id = sc.nextInt(); sc.nextLine();
+        System.out.print("Enter Student Name: "); String name = sc.nextLine();
+        if (studentIds.contains(id)) { System.out.println("Student ID already exists."); return; }
+        studentRecords.add(id + " - " + name); studentIds.add(id); sortedStudentIds.add(id);
+        System.out.println("Student added successfully.");
     }
-
-    public static void searchStudent(
-            ArrayList<Student<Integer, String, Double>> students,
-            int searchId) {
-
+    public static void removeStudent() {
+        System.out.print("Enter Student ID to remove: "); int id = sc.nextInt(); sc.nextLine();
         boolean found = false;
-
-        for (Student<Integer, String, Double> student : students) {
-            if (student.getId().equals(searchId)) {
-                System.out.println("\nStudent Found:");
-                student.display();
-                found = true;
-                break;
-            }
-        }
-
-        if (!found) {
-            System.out.println("\nStudent with ID "
-                    + searchId + " not found.");
-        }
+        for (int i = 0; i < studentRecords.size(); i++) if (studentRecords.get(i).startsWith(id + " - ")) { studentRecords.remove(i); found = true; break; }
+        if (found) { studentIds.remove(id); sortedStudentIds.remove(id); System.out.println("Student removed successfully."); }
+        else System.out.println("Student not found.");
     }
-
+    public static void searchStudent() {
+        System.out.print("Enter Student ID to search: "); int id = sc.nextInt(); sc.nextLine();
+        boolean found = false;
+        for (String student : studentRecords) if (student.startsWith(id + " - ")) { System.out.println("Student Found: " + student); found = true; break; }
+        if (!found) System.out.println("Student not found.");
+    }
+    public static void displayStudents() {
+        System.out.println("\nStudent Records:");
+        if (studentRecords.isEmpty()) { System.out.println("No students available."); return; }
+        for (String student : studentRecords) System.out.println(student);
+    }
+    public static void countStudents() {
+        System.out.println("Total Students: " + studentRecords.size());
+        System.out.println("Unique Student IDs: " + studentIds.size());
+    }
+    public static void iterateStudents() {
+        if (studentRecords.isEmpty()) { System.out.println("No students available."); return; }
+        ListIterator<String> iterator = studentRecords.listIterator();
+        System.out.println("\nForward Traversal:"); while (iterator.hasNext()) System.out.println(iterator.next());
+        System.out.println("\nBackward Traversal:"); while (iterator.hasPrevious()) System.out.println(iterator.previous());
+    }
+    public static void displayCollections() {
+        System.out.println("\nArrayList (List):"); System.out.println(studentRecords);
+        System.out.println("\nHashSet (Set):"); System.out.println(studentIds);
+        System.out.println("\nTreeSet (SortedSet):"); System.out.println(sortedStudentIds);
+    }
     public static void main(String[] args) {
-
-        ArrayList<Student<Integer, String, Double>> students =
-                new ArrayList<>();
-
-        students.add(new Student<>(101, "Rahul", 85.5));
-        students.add(new Student<>(102, "Amit", 91.0));
-        students.add(new Student<>(103, "Priya", 88.5));
-        students.add(new Student<>(104, "Neha", 79.5));
-        students.add(new Student<>(105, "Rohan", 94.0));
-
-        displayStudents(students);
-
-        System.out.println("\nUsing get():");
-        students.get(0).display();
-
-        System.out.println("\nContains first student: "
-                + students.contains(students.get(0)));
-
-        searchStudent(students, 103);
-
-        System.out.println("\nTotal Number of Students: "
-                + students.size());
-
-        // Type safety demonstration:
-        // The following statement is not allowed because
-        // the list requires Student<Integer, String, Double>.
-        //
-        // students.add(new Student<>("ABC", "Test", "90"));
+        int choice;
+        do {
+            System.out.println("\n===== STUDENT COLLECTION MANAGEMENT =====");
+            System.out.println("1. Add Student"); System.out.println("2. Remove Student"); System.out.println("3. Search Student");
+            System.out.println("4. Display Students"); System.out.println("5. Count Students"); System.out.println("6. Iterate Students");
+            System.out.println("7. Display List, Set and SortedSet"); System.out.println("8. Exit");
+            System.out.print("Enter your choice: "); choice = sc.nextInt(); sc.nextLine();
+            switch (choice) {
+                case 1: addStudent(); break; case 2: removeStudent(); break; case 3: searchStudent(); break;
+                case 4: displayStudents(); break; case 5: countStudents(); break; case 6: iterateStudents(); break;
+                case 7: displayCollections(); break; case 8: System.out.println("Program exited."); break;
+                default: System.out.println("Invalid choice.");
+            }
+        } while (choice != 8);
+        sc.close();
     }
 }

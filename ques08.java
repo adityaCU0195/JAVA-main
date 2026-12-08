@@ -1,17 +1,10 @@
+import java.util.LinkedList;
 public class ques08 {
-
-    public static <T> void displayThree(T a, T b, T c) {
-        System.out.println(a + " " + b + " " + c);
-    }
-
     public static void main(String[] args) {
-        System.out.println("Integers:");
-        displayThree(10, 20, 30);
-
-        System.out.println("Strings:");
-        displayThree("Java", "Python", "C++");
-
-        System.out.println("Doubles:");
-        displayThree(10.5, 20.5, 30.5);
+        LinkedList<String> students = new LinkedList<>();
+        students.addFirst("Rahul"); students.addLast("Aman"); students.addLast("Priya"); students.addFirst("Neha");
+        System.out.println("Student Queue: " + students);
+        students.removeFirst(); System.out.println("After removeFirst(): " + students);
+        students.removeLast(); System.out.println("After removeLast(): " + students);
     }
 }
