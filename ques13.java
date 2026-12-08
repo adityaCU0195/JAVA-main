@@ -1,24 +1,29 @@
-class Temperature {
-    double celsius;
-    static String scale = "Celsius";
-
-    Temperature(double celsius) {
-        this.celsius = celsius;
+class Animal {
+    void makeSound() {
+        System.out.println("Animal makes a sound.");
     }
+}
 
-    void convert() {
-        double fahrenheit = (celsius * 9 / 5) + 32;
-        double kelvin = celsius + 273.15;
+class Dog extends Animal {
+    @Override
+    void makeSound() {
+        System.out.println("Dog says: Woof Woof!");
+    }
+}
 
-        System.out.println("Temperature: " + celsius + " " + scale);
-        System.out.println("Fahrenheit: " + fahrenheit);
-        System.out.println("Kelvin: " + kelvin);
+class Cat extends Animal {
+    @Override
+    void makeSound() {
+        System.out.println("Cat says: Meow Meow!");
     }
 }
 
 public class ques13 {
     public static void main(String[] args) {
-        Temperature t = new Temperature(25);
-        t.convert();
+        Animal dog = new Dog();
+        Animal cat = new Cat();
+
+        dog.makeSound();
+        cat.makeSound();
     }
 }

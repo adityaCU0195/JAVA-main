@@ -1,44 +1,54 @@
-class Calculator {
-    static int operationsCount = 0;
+import java.util.Scanner;
 
-    void add(double a, double b) {
-        double result = a + b;
-        operationsCount++;
-        System.out.println("Addition: " + result);
-    }
-
-    void subtract(double a, double b) {
-        double result = a - b;
-        operationsCount++;
-        System.out.println("Subtraction: " + result);
-    }
-
-    void multiply(double a, double b) {
-        double result = a * b;
-        operationsCount++;
-        System.out.println("Multiplication: " + result);
-    }
-
-    void divide(double a, double b) {
-        if (b != 0) {
-            double result = a / b;
-            operationsCount++;
-            System.out.println("Division: " + result);
-        } else {
-            System.out.println("Cannot divide by zero.");
-        }
+class InsufficientBalanceException extends Exception {
+    public InsufficientBalanceException(String message) {
+        super(message);
     }
 }
 
 public class ques11 {
+
     public static void main(String[] args) {
-        Calculator c = new Calculator();
+        try (Scanner sc = new Scanner(System.in)) {
+            try {
+                System.out.print("Enter account balance: ");
+                String balanceInput = sc.nextLine();
 
-        c.add(20, 10);
-        c.subtract(20, 10);
-        c.multiply(20, 10);
-        c.divide(20, 10);
+                System.out.print("Enter withdrawal amount: ");
+                String withdrawalInput = sc.nextLine();
 
-        System.out.println("Total Operations: " + Calculator.operationsCount);
+                double balance = Double.parseDouble(balanceInput);
+                double withdrawal = Double.parseDouble(withdrawalInput);
+
+                if (withdrawal < 0) {
+                    throw new IllegalArgumentException(
+                        "Withdrawal amount cannot be negative."
+                    );
+                }
+
+                if (withdrawal > balance) {
+                    throw new InsufficientBalanceException(
+                        "Insufficient balance."
+                    );
+                }
+
+                balance = balance - withdrawal;
+
+                System.out.println("Withdrawal successful.");
+                System.out.println("Remaining balance = " + balance);
+
+            } catch (InsufficientBalanceException e) {
+                System.out.println("Error: " + e.getMessage());
+
+            } catch (NumberFormatException e) {
+                System.out.println("Error: Please enter valid numeric values.");
+
+            } catch (IllegalArgumentException e) {
+                System.out.println("Error: " + e.getMessage());
+
+            } finally {
+                System.out.println("Bank transaction completed.");
+            }
+        }
     }
 }

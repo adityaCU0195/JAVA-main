@@ -1,30 +1,58 @@
-class Product {
-    int id;
-    String name;
-    double price;
-    static double discountRate = 10;
+class Employee {
+    private String name;
+    private int employeeId;
 
-    Product(int id, String name, double price) {
-        this.id = id;
+    public void setName(String name) {
         this.name = name;
-        this.price = price;
     }
 
-    void calculateFinalPrice() {
-        double discount = price * discountRate / 100;
-        double finalPrice = price - discount;
+    public String getName() {
+        return name;
+    }
 
-        System.out.println("Product ID: " + id);
-        System.out.println("Name: " + name);
-        System.out.println("Original Price: " + price);
-        System.out.println("Discount: " + discount);
-        System.out.println("Final Price: " + finalPrice);
+    public void setEmployeeId(int employeeId) {
+        this.employeeId = employeeId;
+    }
+
+    public int getEmployeeId() {
+        return employeeId;
+    }
+
+    public void displayEmployee() {
+        System.out.println("Employee Name: " + name);
+        System.out.println("Employee ID: " + employeeId);
+    }
+}
+
+interface Programmer {
+    void writeCode();
+}
+
+interface Researcher {
+    void conductResearch();
+}
+
+class Developer extends Employee implements Programmer, Researcher {
+    @Override
+    public void writeCode() {
+        System.out.println("Developer is writing code.");
+    }
+
+    @Override
+    public void conductResearch() {
+        System.out.println("Developer is conducting research.");
     }
 }
 
 public class ques19 {
     public static void main(String[] args) {
-        Product p = new Product(101, "Keyboard", 1000);
-        p.calculateFinalPrice();
+        Developer developer = new Developer();
+
+        developer.setName("Rahul");
+        developer.setEmployeeId(105);
+
+        developer.displayEmployee();
+        developer.writeCode();
+        developer.conductResearch();
     }
 }

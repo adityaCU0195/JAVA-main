@@ -1,29 +1,20 @@
-class Rectangle {
-    double length;
-    double breadth;
-    static String shapeName = "Rectangle";
-
-    Rectangle(double length, double breadth) {
-        this.length = length;
-        this.breadth = breadth;
-    }
-
-    void calculateArea() {
-        double area = length * breadth;
-
-        System.out.println("Shape: " + shapeName);
-        System.out.println("Length: " + length);
-        System.out.println("Breadth: " + breadth);
-        System.out.println("Area: " + area);
-    }
-}
+import java.util.Scanner;
 
 public class ques02 {
     public static void main(String[] args) {
-        double l = 10;
-        double b = 5;
+        Scanner sc = new Scanner(System.in);
 
-        Rectangle r = new Rectangle(l, b);
-        r.calculateArea();
+        int[] arr = {10, 20, 30, 40, 50};
+
+        try {
+            System.out.print("Enter array index (0-4): ");
+            int index = sc.nextInt();
+
+            System.out.println("Element = " + arr[index]);
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("Error: Invalid array index.");
+        }
+
+        sc.close();
     }
 }

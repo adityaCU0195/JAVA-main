@@ -1,29 +1,21 @@
-class Car {
-    String brand;
-    double mileage;
-    static int wheels = 4;
-
-    Car(String brand, double mileage) {
-        this.brand = brand;
-        this.mileage = mileage;
-    }
-
-    void display() {
-        String carBrand = brand;
-        double carMileage = mileage;
-
-        System.out.println("Brand: " + carBrand);
-        System.out.println("Mileage: " + carMileage + " km/l");
-        System.out.println("Wheels: " + wheels);
-    }
-}
+import java.util.Scanner;
 
 public class ques06 {
     public static void main(String[] args) {
-        String brand = "Toyota";
-        double mileage = 18.5;
+        try (Scanner sc = new Scanner(System.in)) {
+            System.out.print("Enter marks: ");
+            int marks = sc.nextInt();
 
-        Car c = new Car(brand, mileage);
-        c.display();
+            if (marks < 0 || marks > 100) {
+                throw new IllegalArgumentException(
+                    "Marks must be between 0 and 100."
+                );
+            }
+
+            System.out.println("Valid marks: " + marks);
+
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
     }
 }

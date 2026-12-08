@@ -1,31 +1,33 @@
-class Person {
-    String name;
-    int age;
-    static String country = "India";
+class Employee {
+    double salary;
 
-    Person(String name, int age) {
-        this.name = name;
-        this.age = age;
+    Employee(double salary) {
+        this.salary = salary;
     }
 
-    void checkEligibility() {
-        int minimumAge = 18;
-        boolean eligible = age >= minimumAge;
+    void calculateSalary() {
+        System.out.println("Employee Salary: " + salary);
+    }
+}
 
-        System.out.println("Name: " + name);
-        System.out.println("Country: " + country);
+class Manager extends Employee {
+    Manager(double salary) {
+        super(salary);
+    }
 
-        if (eligible) {
-            System.out.println("Eligible for voting.");
-        } else {
-            System.out.println("Not eligible for voting.");
-        }
+    @Override
+    void calculateSalary() {
+        double managerSalary = salary + (salary * 0.20);
+        System.out.println("Manager Salary with 20% bonus: " + managerSalary);
     }
 }
 
 public class ques14 {
     public static void main(String[] args) {
-        Person p = new Person("Aman", 20);
-        p.checkEligibility();
+        Employee emp = new Employee(50000);
+        Manager manager = new Manager(50000);
+
+        emp.calculateSalary();
+        manager.calculateSalary();
     }
 }

@@ -1,33 +1,32 @@
-class ElectricBill {
-    int units;
-    static double fixedCharge = 100;
-
-    ElectricBill(int units) {
-        this.units = units;
+class Vehicle {
+    void start() {
+        System.out.println("Vehicle is starting.");
     }
+}
 
-    void calculateBill() {
-        double energyCharge;
+class Car extends Vehicle {
+    void drive() {
+        System.out.println("Car is driving.");
+    }
+}
 
-        if (units <= 100) {
-            energyCharge = units * 2;
-        } else if (units <= 200) {
-            energyCharge = 100 * 2 + (units - 100) * 3;
-        } else {
-            energyCharge = 100 * 2 + 100 * 3 + (units - 200) * 5;
-        }
+interface Electric {
+    void chargeBattery();
+}
 
-        double totalBill = fixedCharge + energyCharge;
-
-        System.out.println("Units: " + units);
-        System.out.println("Fixed Charge: " + fixedCharge);
-        System.out.println("Total Bill: " + totalBill);
+class ElectricCar extends Car implements Electric {
+    @Override
+    public void chargeBattery() {
+        System.out.println("Electric car battery is charging.");
     }
 }
 
 public class ques18 {
     public static void main(String[] args) {
-        ElectricBill bill = new ElectricBill(250);
-        bill.calculateBill();
+        ElectricCar car = new ElectricCar();
+
+        car.start();
+        car.drive();
+        car.chargeBattery();
     }
 }

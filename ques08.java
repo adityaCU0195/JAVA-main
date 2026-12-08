@@ -1,26 +1,33 @@
-class Pen {
-    String color;
-    String type;
-    static String manufacturer = "Cello";
-
-    Pen(String color, String type) {
-        this.color = color;
-        this.type = type;
-    }
-
-    void display() {
-        String penColor = color;
-        String penType = type;
-
-        System.out.println("Color: " + penColor);
-        System.out.println("Type: " + penType);
-        System.out.println("Manufacturer: " + manufacturer);
-    }
-}
+import java.util.Scanner;
 
 public class ques08 {
     public static void main(String[] args) {
-        Pen p = new Pen("Blue", "Ball Pen");
-        p.display();
+        Scanner sc = new Scanner(System.in);
+
+        int[] arr = {10, 20, 30, 40, 50};
+
+        try {
+            System.out.print("Enter first number: ");
+            int a = sc.nextInt();
+
+            System.out.print("Enter second number: ");
+            int b = sc.nextInt();
+
+            System.out.println("Division Result = " + (a / b));
+
+            try {
+                System.out.print("Enter array index: ");
+                int index = sc.nextInt();
+
+                System.out.println("Array Element = " + arr[index]);
+            } catch (ArrayIndexOutOfBoundsException e) {
+                System.out.println("Inner Error: Invalid array index.");
+            }
+
+        } catch (ArithmeticException e) {
+            System.out.println("Outer Error: Cannot divide by zero.");
+        }
+
+        sc.close();
     }
 }

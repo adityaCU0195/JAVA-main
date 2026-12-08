@@ -1,26 +1,24 @@
-class Laptop {
-    String brand;
-    int RAM;
-    static String os = "Windows";
-
-    Laptop(String brand, int RAM) {
-        this.brand = brand;
-        this.RAM = RAM;
-    }
-
-    void display() {
-        String laptopBrand = brand;
-        int laptopRAM = RAM;
-
-        System.out.println("Brand: " + laptopBrand);
-        System.out.println("RAM: " + laptopRAM + " GB");
-        System.out.println("Operating System: " + os);
-    }
-}
-
 public class ques09 {
+
+    static void method3() {
+        int result = 10 / 0;
+        System.out.println(result);
+    }
+
+    static void method2() {
+        method3();
+    }
+
+    static void method1() {
+        method2();
+    }
+
     public static void main(String[] args) {
-        Laptop laptop = new Laptop("Dell", 16);
-        laptop.display();
+        try {
+            method1();
+        } catch (ArithmeticException e) {
+            System.out.println("Exception handled in main().");
+            System.out.println("Error: Cannot divide by zero.");
+        }
     }
 }

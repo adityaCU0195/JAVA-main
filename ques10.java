@@ -1,30 +1,36 @@
-class Movie {
-    String name;
-    String genre;
-    double rating;
-    static String industry = "Bollywood";
+import java.util.Scanner;
 
-    Movie(String name, String genre, double rating) {
-        this.name = name;
-        this.genre = genre;
-        this.rating = rating;
-    }
-
-    void display() {
-        String movieName = name;
-        String movieGenre = genre;
-        double movieRating = rating;
-
-        System.out.println("Name: " + movieName);
-        System.out.println("Genre: " + movieGenre);
-        System.out.println("Rating: " + movieRating);
-        System.out.println("Industry: " + industry);
+class InvalidMarksException extends Exception {
+    public InvalidMarksException(String message) {
+        super(message);
     }
 }
 
 public class ques10 {
+
+    static void checkMarks(int marks) throws InvalidMarksException {
+        if (marks < 0 || marks > 100) {
+            throw new InvalidMarksException(
+                "Marks must be between 0 and 100."
+            );
+        }
+
+        System.out.println("Valid marks: " + marks);
+    }
+
     public static void main(String[] args) {
-        Movie m = new Movie("3 Idiots", "Comedy Drama", 8.4);
-        m.display();
+        Scanner sc = new Scanner(System.in);
+
+        try {
+            System.out.print("Enter marks: ");
+            int marks = sc.nextInt();
+
+            checkMarks(marks);
+
+        } catch (InvalidMarksException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+
+        sc.close();
     }
 }

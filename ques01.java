@@ -1,31 +1,22 @@
-class Student {
-    String name;
-    int age;
-    static int count = 0;
-
-    Student(String name, int age) {
-        this.name = name;
-        this.age = age;
-        count++;
-    }
-
-    void display() {
-        String studentName = name;
-        int studentAge = age;
-
-        System.out.println("Name: " + studentName);
-        System.out.println("Age: " + studentAge);
-    }
-}
+import java.util.Scanner;
 
 public class ques01 {
     public static void main(String[] args) {
-        String name = "Rahul";
-        int age = 20;
+        Scanner sc = new Scanner(System.in);
 
-        Student s1 = new Student(name, age);
-        s1.display();
+        try {
+            System.out.print("Enter first number: ");
+            int a = sc.nextInt();
 
-        System.out.println("Total Students: " + Student.count);
+            System.out.print("Enter second number: ");
+            int b = sc.nextInt();
+
+            int result = a / b;
+            System.out.println("Result = " + result);
+        } catch (ArithmeticException e) {
+            System.out.println("Error: Cannot divide by zero.");
+        }
+
+        sc.close();
     }
 }

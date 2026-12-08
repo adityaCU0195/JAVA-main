@@ -1,27 +1,37 @@
-class StudentMarks {
-    double marks1;
-    double marks2;
-    double marks3;
-    static String universityName = "COER University";
+import java.util.Scanner;
 
-    StudentMarks(double marks1, double marks2, double marks3) {
-        this.marks1 = marks1;
-        this.marks2 = marks2;
-        this.marks3 = marks3;
-    }
-
-    void calculateAverage() {
-        double total = marks1 + marks2 + marks3;
-        double average = total / 3;
-
-        System.out.println("University: " + universityName);
-        System.out.println("Average Marks: " + average);
+class InvalidPatientAgeException extends Exception {
+    public InvalidPatientAgeException(String message) {
+        super(message);
     }
 }
 
 public class ques12 {
+
     public static void main(String[] args) {
-        StudentMarks s = new StudentMarks(80, 75, 90);
-        s.calculateAverage();
+        try (Scanner sc = new Scanner(System.in)) {
+            System.out.print("Enter patient name: ");
+            String name = sc.nextLine();
+
+            System.out.print("Enter patient age: ");
+            String ageInput = sc.nextLine();
+
+            int age = Integer.parseInt(ageInput);
+
+            if (age < 0 || age > 120) {
+                throw new InvalidPatientAgeException(
+                    "Patient age must be between 0 and 120."
+                );
+            }
+
+            System.out.println("Patient registration successful.");
+            System.out.println("Patient Name: " + name);
+            System.out.println("Patient Age: " + age);
+
+        } catch (InvalidPatientAgeException e) {
+            System.out.println("Error: " + e.getMessage());
+        } catch (NumberFormatException e) {
+            System.out.println("Error: Age must be a numeric value.");
+        }
     }
 }
