@@ -1,33 +1,32 @@
-class Employee {
-    double salary;
-
-    Employee(double salary) {
-        this.salary = salary;
-    }
-
-    void calculateSalary() {
-        System.out.println("Employee Salary: " + salary);
-    }
-}
-
-class Manager extends Employee {
-    Manager(double salary) {
-        super(salary);
-    }
-
-    @Override
-    void calculateSalary() {
-        double managerSalary = salary + (salary * 0.20);
-        System.out.println("Manager Salary with 20% bonus: " + managerSalary);
-    }
-}
+import java.util.ArrayList;
 
 public class ques14 {
-    public static void main(String[] args) {
-        Employee emp = new Employee(50000);
-        Manager manager = new Manager(50000);
 
-        emp.calculateSalary();
-        manager.calculateSalary();
+    public static <T> void displayList(ArrayList<T> list) {
+        for (T element : list) {
+            System.out.println(element);
+        }
+    }
+
+    public static void main(String[] args) {
+        ArrayList<Integer> numbers = new ArrayList<>();
+
+        numbers.add(10);
+        numbers.add(20);
+        numbers.add(30);
+        numbers.add(40);
+
+        ArrayList<String> names = new ArrayList<>();
+
+        names.add("Rahul");
+        names.add("Amit");
+        names.add("Priya");
+        names.add("Neha");
+
+        System.out.println("Integer List:");
+        displayList(numbers);
+
+        System.out.println("\nString List:");
+        displayList(names);
     }
 }

@@ -1,21 +1,23 @@
-import java.util.Scanner;
+class Employee<T, U> {
+    private T employeeId;
+    private U employeeName;
+
+    Employee(T employeeId, U employeeName) {
+        this.employeeId = employeeId;
+        this.employeeName = employeeName;
+    }
+
+    void display() {
+        System.out.println("Employee ID: " + employeeId);
+        System.out.println("Employee Name: " + employeeName);
+    }
+}
 
 public class ques06 {
     public static void main(String[] args) {
-        try (Scanner sc = new Scanner(System.in)) {
-            System.out.print("Enter marks: ");
-            int marks = sc.nextInt();
+        Employee<Integer, String> employee =
+                new Employee<>(1001, "Amit");
 
-            if (marks < 0 || marks > 100) {
-                throw new IllegalArgumentException(
-                    "Marks must be between 0 and 100."
-                );
-            }
-
-            System.out.println("Valid marks: " + marks);
-
-        } catch (IllegalArgumentException e) {
-            System.out.println("Error: " + e.getMessage());
-        }
+        employee.display();
     }
 }

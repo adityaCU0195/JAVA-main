@@ -1,27 +1,13 @@
-import java.util.Scanner;
-
 public class ques07 {
 
-    static void checkAge(int age) throws Exception {
-        if (age < 18) {
-            throw new Exception("Age must be 18 or above.");
-        }
-
-        System.out.println("Eligible for registration.");
+    public static <T> void display(T value) {
+        System.out.println("Value: " + value);
     }
 
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-
-        try {
-            System.out.print("Enter age: ");
-            int age = sc.nextInt();
-
-            checkAge(age);
-        } catch (Exception e) {
-            System.out.println("Error: " + e.getMessage());
-        }
-
-        sc.close();
+        display(100);
+        display(99.99);
+        display("Hello Java");
+        display('A');
     }
 }

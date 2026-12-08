@@ -1,20 +1,24 @@
-import java.util.Scanner;
+class Result<T> {
+    private T marks;
+
+    Result(T marks) {
+        this.marks = marks;
+    }
+
+    void display() {
+        System.out.println("Marks: " + marks);
+    }
+}
 
 public class ques02 {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+        Result<Integer> r1 = new Result<>(85);
+        Result<Double> r2 = new Result<>(92.5);
 
-        int[] arr = {10, 20, 30, 40, 50};
+        System.out.println("Integer Result:");
+        r1.display();
 
-        try {
-            System.out.print("Enter array index (0-4): ");
-            int index = sc.nextInt();
-
-            System.out.println("Element = " + arr[index]);
-        } catch (ArrayIndexOutOfBoundsException e) {
-            System.out.println("Error: Invalid array index.");
-        }
-
-        sc.close();
+        System.out.println("Double Result:");
+        r2.display();
     }
 }

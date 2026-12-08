@@ -1,37 +1,28 @@
-import java.util.Scanner;
+class Container<T> {
+    private T value;
 
-class InvalidPatientAgeException extends Exception {
-    public InvalidPatientAgeException(String message) {
-        super(message);
+    public void add(T value) {
+        this.value = value;
+    }
+
+    public T get() {
+        return value;
     }
 }
 
 public class ques12 {
-
     public static void main(String[] args) {
-        try (Scanner sc = new Scanner(System.in)) {
-            System.out.print("Enter patient name: ");
-            String name = sc.nextLine();
+        Container<Integer> intContainer = new Container<>();
+        intContainer.add(100);
 
-            System.out.print("Enter patient age: ");
-            String ageInput = sc.nextLine();
+        Container<String> stringContainer = new Container<>();
+        stringContainer.add("Hello");
 
-            int age = Integer.parseInt(ageInput);
+        Container<Double> doubleContainer = new Container<>();
+        doubleContainer.add(99.99);
 
-            if (age < 0 || age > 120) {
-                throw new InvalidPatientAgeException(
-                    "Patient age must be between 0 and 120."
-                );
-            }
-
-            System.out.println("Patient registration successful.");
-            System.out.println("Patient Name: " + name);
-            System.out.println("Patient Age: " + age);
-
-        } catch (InvalidPatientAgeException e) {
-            System.out.println("Error: " + e.getMessage());
-        } catch (NumberFormatException e) {
-            System.out.println("Error: Age must be a numeric value.");
-        }
+        System.out.println("Integer: " + intContainer.get());
+        System.out.println("String: " + stringContainer.get());
+        System.out.println("Double: " + doubleContainer.get());
     }
 }

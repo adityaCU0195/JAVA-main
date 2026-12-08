@@ -1,22 +1,23 @@
-import java.util.Scanner;
+class Box<T> {
+    private T value;
+
+    Box(T value) {
+        this.value = value;
+    }
+
+    T getValue() {
+        return value;
+    }
+}
 
 public class ques01 {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+        Box<Integer> intBox = new Box<>(100);
+        Box<String> stringBox = new Box<>("Hello Java");
+        Box<Double> doubleBox = new Box<>(99.99);
 
-        try {
-            System.out.print("Enter first number: ");
-            int a = sc.nextInt();
-
-            System.out.print("Enter second number: ");
-            int b = sc.nextInt();
-
-            int result = a / b;
-            System.out.println("Result = " + result);
-        } catch (ArithmeticException e) {
-            System.out.println("Error: Cannot divide by zero.");
-        }
-
-        sc.close();
+        System.out.println("Integer Value: " + intBox.getValue());
+        System.out.println("String Value: " + stringBox.getValue());
+        System.out.println("Double Value: " + doubleBox.getValue());
     }
 }

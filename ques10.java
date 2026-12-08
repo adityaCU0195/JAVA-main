@@ -1,36 +1,25 @@
-import java.util.Scanner;
-
-class InvalidMarksException extends Exception {
-    public InvalidMarksException(String message) {
-        super(message);
-    }
-}
+import java.util.ArrayList;
 
 public class ques10 {
-
-    static void checkMarks(int marks) throws InvalidMarksException {
-        if (marks < 0 || marks > 100) {
-            throw new InvalidMarksException(
-                "Marks must be between 0 and 100."
-            );
-        }
-
-        System.out.println("Valid marks: " + marks);
-    }
-
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+        ArrayList<String> students = new ArrayList<>();
 
-        try {
-            System.out.print("Enter marks: ");
-            int marks = sc.nextInt();
+        students.add("Rahul");
+        students.add("Amit");
+        students.add("Priya");
+        students.add("Neha");
+        students.add("Rohan");
 
-            checkMarks(marks);
+        System.out.println("Initial List: " + students);
 
-        } catch (InvalidMarksException e) {
-            System.out.println("Error: " + e.getMessage());
-        }
+        System.out.println("Student at index 2: " + students.get(2));
 
-        sc.close();
+        students.set(2, "Anjali");
+        System.out.println("After set(): " + students);
+
+        students.remove("Neha");
+        System.out.println("After remove(): " + students);
+
+        System.out.println("Size of List: " + students.size());
     }
 }

@@ -1,54 +1,32 @@
+import java.util.ArrayList;
 import java.util.Scanner;
 
-class InsufficientBalanceException extends Exception {
-    public InsufficientBalanceException(String message) {
-        super(message);
-    }
-}
-
 public class ques11 {
-
     public static void main(String[] args) {
-        try (Scanner sc = new Scanner(System.in)) {
-            try {
-                System.out.print("Enter account balance: ");
-                String balanceInput = sc.nextLine();
+        ArrayList<Integer> numbers = new ArrayList<>();
 
-                System.out.print("Enter withdrawal amount: ");
-                String withdrawalInput = sc.nextLine();
+        numbers.add(10);
+        numbers.add(20);
+        numbers.add(30);
+        numbers.add(40);
+        numbers.add(50);
+        numbers.add(60);
+        numbers.add(70);
+        numbers.add(80);
+        numbers.add(90);
+        numbers.add(100);
 
-                double balance = Double.parseDouble(balanceInput);
-                double withdrawal = Double.parseDouble(withdrawalInput);
+        Scanner sc = new Scanner(System.in);
 
-                if (withdrawal < 0) {
-                    throw new IllegalArgumentException(
-                        "Withdrawal amount cannot be negative."
-                    );
-                }
+        System.out.print("Enter a number to search: ");
+        int number = sc.nextInt();
 
-                if (withdrawal > balance) {
-                    throw new InsufficientBalanceException(
-                        "Insufficient balance."
-                    );
-                }
-
-                balance = balance - withdrawal;
-
-                System.out.println("Withdrawal successful.");
-                System.out.println("Remaining balance = " + balance);
-
-            } catch (InsufficientBalanceException e) {
-                System.out.println("Error: " + e.getMessage());
-
-            } catch (NumberFormatException e) {
-                System.out.println("Error: Please enter valid numeric values.");
-
-            } catch (IllegalArgumentException e) {
-                System.out.println("Error: " + e.getMessage());
-
-            } finally {
-                System.out.println("Bank transaction completed.");
-            }
+        if (numbers.contains(number)) {
+            System.out.println(number + " exists in the list.");
+        } else {
+            System.out.println(number + " does not exist in the list.");
         }
+
+        sc.close();
     }
 }

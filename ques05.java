@@ -1,25 +1,32 @@
-import java.util.Scanner;
+class Product<T, U> {
+    private T productId;
+    private U productPrice;
+
+    Product(T productId, U productPrice) {
+        this.productId = productId;
+        this.productPrice = productPrice;
+    }
+
+    void display() {
+        System.out.println("Product ID: " + productId);
+        System.out.println("Product Price: " + productPrice);
+        System.out.println();
+    }
+}
 
 public class ques05 {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+        Product<Integer, Double> p1 =
+                new Product<>(101, 499.99);
 
-        try {
-            System.out.print("Enter first number: ");
-            int a = sc.nextInt();
+        Product<Integer, Double> p2 =
+                new Product<>(102, 799.50);
 
-            System.out.print("Enter second number: ");
-            int b = sc.nextInt();
+        Product<Integer, Double> p3 =
+                new Product<>(103, 1299.00);
 
-            int result = a / b;
-
-            System.out.println("Result = " + result);
-        } catch (ArithmeticException e) {
-            System.out.println("Error: Cannot divide by zero.");
-        } finally {
-            System.out.println("Program execution completed.");
-        }
-
-        sc.close();
+        p1.display();
+        p2.display();
+        p3.display();
     }
 }
